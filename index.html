@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temple Of Faith Ministries | Bishop T. E. Twala</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deep-navy: #0a1931;
+      --royal-blue: #185adb;
+      --celestial: #47b5ff;
+      --sacred-gold: #daa520;
+      --illuminated: #f7e98e;
+      --divine-white: #fefefe;
+      --heavenly-light: #f5f7fa;
+      --scripture-dark: #1a1f36;
+      --prophetic-gray: #6b7280;
+      --sanctuary-radius: 12px;
+      --max-sanctuary: 1280px;
+      --divine-shadow: 0 8px 30px rgba(10, 25, 49, 0.12);
+      --holy-glow: 0 0 20px rgba(218, 165, 32, 0.15);
+      --sacred-transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * { 
+      box-sizing: border-box; 
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body { 
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      color: var(--scripture-dark);
+      background: linear-gradient(135deg, var(--heavenly-light) 0%, var(--divine-white) 100%);
+      line-height: 1.7;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', 'Times New Roman', serif;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    p { 
+      color: var(--prophetic-gray); 
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+    }
+
+    .container {
+      max-width: var(--max-sanctuary);
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Animated Header with Divine Glow */
+    header {
+      background: rgba(254, 254, 254, 0.92);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: var(--divine-shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: var(--sacred-transition);
+    }
+
+    header.scrolled {
+      background: rgba(254, 254, 254, 0.98);
+      box-shadow: 0 8px 40px rgba(10, 25, 49, 0.15);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .logo-image {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--sacred-gold);
+      box-shadow: var(--holy-glow);
+      transition: var(--sacred-transition);
+      animation: gentleGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleGlow {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.05); }
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--deep-navy) 0%, var(--royal-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--scripture-dark);
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      position: relative;
+      padding: 0.75rem 0;
+      transition: var(--sacred-transition);
+    }
+
+    .nav-links a:before {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 50%;
+      background: linear-gradient(90deg, var(--sacred-gold), var(--celestial));
+      transition: var(--sacred-transition);
+      transform: translateX(-50%);
+    }
+
+    .nav-links a:hover {
+      color: var(--royal-blue);
+    }
+
+    .nav-links a:hover:before {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--deep-navy);
+      transition: var(--sacred-transition);
+      z-index: 1001;
+    }
+
+    /* Mobile Menu Styles */
+    .mobile-menu-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 25, 49, 0.9);
+      z-index: 999;
+      opacity: 0;
+      transition: var(--sacred-transition);
+    }
+
+    .mobile-menu-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+
+    .mobile-nav-links {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      max-width: 320px;
+      height: 100%;
+      background: var(--divine-white);
+      z-index: 1000;
+      padding: 6rem 2rem 2rem;
+      transition: var(--sacred-transition);
+      overflow-y: auto;
+      box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .mobile-nav-links.active {
+      right: 0;
+    }
+
+    .mobile-nav-links ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .mobile-nav-links a {
+      text-decoration: none;
+      color: var(--scripture-dark);
+      font-weight: 600;
+      font-size: 1.2rem;
+      padding: 0.75rem 0;
+      display: block;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      transition: var(--sacred-transition);
+    }
+
+    .mobile-nav-links a:hover {
+      color: var(--royal-blue);
+      padding-left: 10px;
+    }
+
+    /* Celestial Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--deep-navy) 0%, var(--royal-blue) 50%, var(--celestial) 100%);
+      color: var(--divine-white);
+      padding: 10rem 0 8rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(218, 165, 32, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(71, 181, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+      animation: celestialFloat 20s ease-in-out infinite;
+    }
+
+    @keyframes celestialFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      color: rgba(254, 254, 254, 0.9);
+      margin-bottom: 3rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, var(--sacred-gold) 0%, var(--illuminated) 100%);
+      color: var(--deep-navy);
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      padding: 1.2rem 2.5rem;
+      border-radius: var(--sanctuary-radius);
+      text-decoration: none;
+      transition: var(--sacred-transition);
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      box-shadow: var(--holy-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transition: var(--sacred-transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(218, 165, 32, 0.4);
+    }
+
+    .btn:hover:before {
+      left: 100%;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--sacred-gold);
+      color: var(--sacred-gold);
+      margin-left: 1.5rem;
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--sacred-gold);
+      color: var(--deep-navy);
+      box-shadow: var(--holy-glow);
+    }
+
+    /* Sacred Section Styling */
+    section {
+      padding: 6rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-size: 3.2rem;
+      background: linear-gradient(135deg, var(--deep-navy) 0%, var(--royal-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      display: inline-block;
+      margin-bottom: 2rem;
+    }
+
+    .section-header h2:after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sacred-gold), var(--celestial));
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .section-header p {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.2rem;
+      color: var(--prophetic-gray);
+    }
+
+    /* Anointed About Section */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+      border-radius: var(--sanctuary-radius);
+      overflow: hidden;
+      box-shadow: var(--divine-shadow);
+      transform: perspective(1000px) rotateY(-5deg);
+      transition: var(--sacred-transition);
+    }
+
+    .about-image:hover {
+      transform: perspective(1000px) rotateY(0deg);
+    }
+
+    .about-image:before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, var(--deep-navy), transparent);
+      opacity: 0.1;
+      z-index: 1;
+    }
+
+    .about-image img {
+      width: 100%;
+      display: block;
+      transition: var(--sacred-transition);
+      filter: grayscale(0.1);
+    }
+
+    .about-image:hover img {
+      transform: scale(1.05);
+      filter: grayscale(0);
+    }
+
+    .about-content h3 {
+      font-size: 2.2rem;
+      color: var(--deep-navy);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .about-content h3:after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 3px;
+      background: var(--sacred-gold);
+      bottom: -10px;
+      left: 0;
+    }
+
+    .about-content p {
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.5rem;
+      background: var(--divine-white);
+      border-radius: var(--sanctuary-radius);
+      box-shadow: var(--divine-shadow);
+      transition: var(--sacred-transition);
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(10, 25, 49, 0.15);
+    }
+
+    .feature-icon {
+      color: var(--sacred-gold);
+      font-size: 2rem;
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+      filter: drop-shadow(var(--holy-glow));
+    }
+
+    .feature-content h4 {
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      color: var(--deep-navy);
+    }
+
+    /* Divine Ministries Section */
+    .ministries {
+      background: var(--divine-white);
+      position: relative;
+    }
+
+    .ministries:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTIwMCA4MDAiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgZmlsbD0iIzBBNTlGMSIgZmlsbC1vcGFjaXR5PSIwLjAyIj48Y2lyY2xlIGN4PSI0MDAiIGN5PSIyMDAiIHI9IjEwMCIvPjxjaXJjbGUgY3g9IjgwMCIgY3k9IjQwMCIgcj0iMTUwIi8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iNjAwIiByPSI4MCIvPjwvZz48L3N2Zz4=');
+      opacity: 0.3;
+    }
+
+    .ministries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ministry-card {
+      background: var(--divine-white);
+      border-radius: var(--sanctuary-radius);
+      overflow: hidden;
+      box-shadow: var(--divine-shadow);
+      transition: var(--sacred-transition);
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 4px solid var(--sacred-gold);
+      position: relative;
+    }
+
+    .ministry-card:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 0%, rgba(218, 165, 32, 0.03) 100%);
+      opacity: 0;
+      transition: var(--sacred-transition);
+    }
+
+    .ministry-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(10, 25, 49, 0.2);
+    }
+
+    .ministry-card:hover:before {
+      opacity: 1;
+    }
+
+    .ministry-icon {
+      font-size: 3.5rem;
+      color: var(--sacred-gold);
+      margin-bottom: 2rem;
+      filter: drop-shadow(var(--holy-glow));
+    }
+
+    .ministry-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      color: var(--deep-navy);
+    }
+
+    /* Heavenly Gallery Section */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--sanctuary-radius);
+      overflow: hidden;
+      box-shadow: var(--divine-shadow);
+      height: 280px;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--sacred-transition);
+      filter: brightness(0.9);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+      filter: brightness(1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(10, 25, 49, 0.9));
+      padding: 2rem;
+      color: var(--divine-white);
+      transform: translateY(100%);
+      transition: var(--sacred-transition);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+
+    /* Sacred Contact Section */
+    .contact {
+      background: var(--heavenly-light);
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: var(--deep-navy);
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-control {
+      padding: 1.2rem 1.5rem;
+      border: 2px solid #e5e7eb;
+      border-radius: var(--sanctuary-radius);
+      font-size: 1.1rem;
+      font-family: 'Inter', sans-serif;
+      transition: var(--sacred-transition);
+      background: var(--divine-white);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--celestial);
+      box-shadow: 0 0 0 4px rgba(71, 181, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    textarea.form-control {
+      min-height: 180px;
+      resize: vertical;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 2rem;
+      background: var(--divine-white);
+      border-radius: var(--sanctuary-radius);
+      box-shadow: var(--divine-shadow);
+      transition: var(--sacred-transition);
+    }
+
+    .info-item:hover {
+      transform: translateX(10px);
+    }
+
+    .info-icon {
+      color: var(--sacred-gold);
+      font-size: 2rem;
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+      filter: drop-shadow(var(--holy-glow));
+    }
+
+    .info-content h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: var(--deep-navy);
+    }
+
+    .service-times {
+      background: var(--divine-white);
+      padding: 2.5rem;
+      border-radius: var(--sanctuary-radius);
+      box-shadow: var(--divine-shadow);
+      margin-top: 2rem;
+    }
+
+    .service-times h4 {
+      color: var(--deep-navy);
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+      position: relative;
+      padding-bottom: 0.75rem;
+    }
+
+    .service-times h4:after {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 2px;
+      background: var(--sacred-gold);
+      bottom: 0;
+      left: 0;
+    }
+
+    .service-time {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid #f1f5f9;
+      transition: var(--sacred-transition);
+    }
+
+    .service-time:hover {
+      background: var(--heavenly-light);
+      margin: 0 -1rem;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .service-time:last-child {
+      border-bottom: none;
+    }
+
+    /* Divine Footer */
+    footer {
+      background: linear-gradient(135deg, var(--deep-navy) 0%, #0d1f3d 100%);
+      color: var(--divine-white);
+      padding: 5rem 0 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTIwMCA4MDAiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgZmlsbD0iI0RBQTUyMCIgZmlsbC1vcGFjaXR5PSIwLjAzIj48cGF0aCBkPSJNMCw0MDBMMTIwMCw0MDBMMTIwMCw4MDBMMCw4MDBaIi8+PHBhdGggZD0iTTAsNDAwTDEyMDAsNDAwTDEyMDAsMEwwLDBaIi8+PC9nPjwvc3ZnPg==');
+      opacity: 0.1;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--sacred-gold) 0%, var(--illuminated) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-about p {
+      color: rgba(254, 254, 254, 0.8);
+      font-size: 1.1rem;
+    }
+
+    .footer-links h3, .footer-contact h3, .footer-service-times h3 {
+      color: var(--divine-white);
+      font-size: 1.4rem;
+      margin-bottom: 2rem;
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    .footer-links h3:after, .footer-contact h3:after, .footer-service-times h3:after {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 2px;
+      background: var(--sacred-gold);
+      bottom: 0;
+      left: 0;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: rgba(254, 254, 254, 0.8);
+      text-decoration: none;
+      transition: var(--sacred-transition);
+      display: inline-block;
+    }
+
+    .footer-links a:hover {
+      color: var(--sacred-gold);
+      transform: translateX(8px);
+    }
+
+    .footer-contact p, .footer-service-times p {
+      color: rgba(254, 254, 254, 0.8);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 1.05rem;
+    }
+
+    .footer-contact i, .footer-service-times i {
+      color: var(--sacred-gold);
+      margin-top: 0.3rem;
+      filter: drop-shadow(var(--holy-glow));
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(254, 254, 254, 0.1);
+      color: rgba(254, 254, 254, 0.7);
+      font-size: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Divine Responsive Design */
+    @media (max-width: 1200px) {
+      .hero h1 {
+        font-size: 3.5rem;
+      }
+      
+      .section-header h2 {
+        font-size: 2.8rem;
+      }
+      
+      .footer-content {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .about, .contact-container {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+      
+      .about-image {
+        order: -1;
+        transform: none;
+      }
+      
+      .about-image:hover {
+        transform: none;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+      
+      .hero h1 {
+        font-size: 3rem;
+      }
+      
+      .section-header h2 {
+        font-size: 2.5rem;
+      }
+      
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .hero {
+        padding: 8rem 0 6rem;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero p {
+        font-size: 1.2rem;
+      }
+      
+      .section-header h2 {
+        font-size: 2.3rem;
+      }
+      
+      .btn-outline {
+        margin-left: 0;
+        margin-top: 1.5rem;
+        display: inline-flex;
+      }
+      
+      .ministries-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+      
+      .service-time {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero {
+        padding: 6rem 0 4rem;
+      }
+      
+      section {
+        padding: 4rem 0;
+      }
+      
+      .container {
+        padding: 0 1.5rem;
+      }
+      
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .section-header h2 {
+        font-size: 2rem;
+      }
+      
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .about-features {
+        gap: 1.5rem;
+      }
+      
+      .feature {
+        padding: 1.25rem;
+      }
+      
+      .ministry-card {
+        padding: 2rem 1.5rem;
+      }
+      
+      .info-item {
+        padding: 1.5rem;
+      }
+      
+      .service-times {
+        padding: 2rem 1.5rem;
+      }
+      
+      .footer-content {
+        gap: 2rem;
+      }
+      
+      .footer-logo {
+        font-size: 1.8rem;
+      }
+      
+      .logo-text {
+        font-size: 1.5rem;
+      }
+      
+      .logo-image {
+        width: 50px;
+        height: 50px;
+      }
+      
+      .btn {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .section-header h2 {
+        font-size: 1.8rem;
+      }
+      
+      .about-content h3 {
+        font-size: 1.8rem;
+      }
+      
+      .feature-content h4 {
+        font-size: 1.1rem;
+      }
+      
+      .ministry-card h3 {
+        font-size: 1.4rem;
+      }
+      
+      .info-content h3 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay"></div>
+  
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav-links">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#ministries">Ministries</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <img src="da.PNG" alt="Temple Of Faith Logo" class="logo-image">
+          <div class="logo-text">Temple Of Faith</div>
+        </div>
+        
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#ministries">Ministries</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        
+        <button class="mobile-menu-btn">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Welcome to Temple Of Faith</h1>
+        <p>Under the spiritual guidance of <strong>Bishop T. E. Twala</strong>, we are a community dedicated to worship, spiritual growth, and transformation through God's Word.</p>
+        <div class="hero-buttons">
+          <a href="#about" class="btn">Learn More</a>
+          <a href="#contact" class="btn btn-outline">Visit Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2>About Our Church</h2>
+        <p>Discover our mission, values, and the foundation of our faith community</p>
+      </div>
+      
+      <div class="about">
+        <div class="about-content">
+          <h3>A Place of Worship, Growth & Community</h3>
+          <p>Temple Of Faith Ministries is built upon a foundation of love, faith, and service to our community. Our mission is to guide individuals into a personal relationship with Jesus Christ and to equip believers for service in God's kingdom.</p>
+          <p>We welcome everyone with open hearts — to worship, grow, and serve together in unity and faith. Our doors are open to people from all walks of life, regardless of where they are on their spiritual journey.</p>
+          
+          <div class="about-features">
+            <div class="feature">
+              <div class="feature-icon">🙏</div>
+              <div class="feature-content">
+                <h4>Spiritual Growth</h4>
+                <p>Nurturing faith through biblical teaching and discipleship</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">🤝</div>
+              <div class="feature-content">
+                <h4>Community</h4>
+                <p>Building meaningful relationships within our church family</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">🌍</div>
+              <div class="feature-content">
+                <h4>Outreach</h4>
+                <p>Serving our local community with love and compassion</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">🎵</div>
+              <div class="feature-content">
+                <h4>Worship</h4>
+                <p>Celebrating God's presence through heartfelt worship</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="about-image">
+          <img src="twala.jpg" alt="Temple Of Faith Church">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ministries Section -->
+  <section id="ministries" class="ministries">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Ministries</h2>
+        <p>Discover opportunities to grow, serve, and connect within our church community</p>
+      </div>
+      
+      <div class="ministries-grid">
+        <div class="ministry-card">
+          <div class="ministry-icon">🎵</div>
+          <h3>Worship & Music</h3>
+          <p>Leading God's people in praise through spirit-filled music and worship that glorifies God and edifies the congregation.</p>
+        </div>
+        
+        <div class="ministry-card">
+          <div class="ministry-icon">👥</div>
+          <h3>Youth & Young Adults</h3>
+          <p>Empowering the next generation through mentorship, relevant teaching, and activities that strengthen their faith.</p>
+        </div>
+        
+        <div class="ministry-card">
+          <div class="ministry-icon">❤️</div>
+          <h3>Community Outreach</h3>
+          <p>Serving our local communities with love through food drives, support programs, and practical assistance.</p>
+        </div>
+        
+        <div class="ministry-card">
+          <div class="ministry-icon">🙋‍♀️</div>
+          <h3>Women & Men's Fellowship</h3>
+          <p>Building spiritual strength and connection among believers through gender-specific discipleship and fellowship.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <h2>Church Life</h2>
+        <p>Moments from our worship services, community events, and fellowship activities</p>
+      </div>
+      
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="congrigation.jpg" alt="Worship Service">
+          <div class="gallery-overlay">
+            <h3>Sunday Worship</h3>
+          </div>
+        </div>
+        
+        <div class="gallery-item">
+          <img src="congrigation_2.jpg" alt="Worship Service">
+          <div class="gallery-overlay">
+            <h3>Sunday Worship</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="congrigation_3.jpg" alt="Worship Service">
+          <div class="gallery-overlay">
+            <h3>Sunday Worship</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="congrigation_4.jpg" alt="Worship Service">
+          <div class="gallery-overlay">
+            <h3>Sunday Worship</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="congrigation_5.jpg" alt="Worship Service">
+          <div class="gallery-overlay">
+            <h3>Sunday Worship</h3>
+          </div>
+        </div>
+        
+        <div class="gallery-item">
+          <img src="youth.jpg" alt="Youth Ministry">
+          <div class="gallery-overlay">
+            <h3>Youth Ministry</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="youth_2.jpg" alt="Youth Ministry">
+          <div class="gallery-overlay">
+            <h3>Youth Ministry</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="youth_3.jpg" alt="Youth Ministry">
+          <div class="gallery-overlay">
+            <h3>Youth Ministry</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="youth_4.jpg" alt="Youth Ministry">
+          <div class="gallery-overlay">
+            <h3>Youth Ministry</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="youth_5.jpg" alt="Youth Ministry">
+          <div class="gallery-overlay">
+            <h3>Youth Ministry</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="youth_6.jpg" alt="Youth Ministry">
+          <div class="gallery-overlay">
+            <h3>Youth Ministry</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2>Get In Touch</h2>
+        <p>We'd love to hear from you. Reach out with questions, prayer requests, or to learn more about our church.</p>
+      </div>
+      
+      <div class="contact-container">
+        <div class="contact-form">
+          <form onsubmit="event.preventDefault(); alert('Thank you for your message! We will get back to you soon.');">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" class="form-control" placeholder="Your full name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" class="form-control" placeholder="Your email address" required>
+            </div>
+            <div class="form-group">
+              <label for="message">Your Message or Prayer Request</label>
+              <textarea id="message" class="form-control" placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="btn">Send Message</button>
+          </form>
+        </div>
+        
+        <div class="contact-info">
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div class="info-content">
+              <h3>Visit Us</h3>
+              <p>121 Wenden Street, Brakpan CBD, South Africa</p>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div class="info-content">
+              <h3>Call Us</h3>
+              <p>+27 81 404 8821</p>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">✉️</div>
+            <div class="info-content">
+              <h3>Email Us</h3>
+              <p>info@templeoffaith.com</p>
+            </div>
+          </div>
+          
+          <div class="service-times">
+            <h4>Service Times</h4>
+            <div class="service-time">
+              <span>Sunday Worship</span>
+              <span>13:30 - 17:00 PM</span>
+            </div>
+            <div class="service-time">
+              <span>Monday Night Prayer</span>
+              <span>18:00 - 20:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-about">
+          <div class="footer-logo">Temple Of Faith</div>
+          <p>A place of worship, growth, and transformation under the leadership of Bishop T. E. Twala. Join us as we seek to know God and make Him known in our community and beyond.</p>
+        </div>
+        
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#ministries">Ministries</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-contact">
+          <h3>Contact Info</h3>
+          <p><i>📍</i> 121 Wenden Street, Brakpan CBD</p>
+          <p><i>📞</i> +27 81 404 8821</p>
+          <p><i>✉️</i> info@templeoffaith.com</p>
+        </div>
+        
+        <div class="footer-service-times">
+          <h3>Service Times</h3>
+          <p><i>⏰</i> Sunday: 13:30 - 17:00 PM</p>
+          <p><i>⏰</i> Wednesday: 18:00 - 20:00 PM</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2025 Temple Of Faith Ministries | Founded by Bishop T. E. Twala</p>
+        <p>&copy;Developed By Sandile Nyathi</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const mobileNavLinks = document.querySelector('.mobile-nav-links');
+    const mobileMenuOverlay = document.querySelector('.mobile-menu-overlay');
+    
+    mobileMenuBtn.addEventListener('click', function() {
+      mobileNavLinks.classList.toggle('active');
+      mobileMenuOverlay.classList.toggle('active');
+      document.body.style.overflow = mobileNavLinks.classList.contains('active') ? 'hidden' : '';
+    });
+    
+    // Close mobile menu when clicking on overlay
+    mobileMenuOverlay.addEventListener('click', function() {
+      mobileNavLinks.classList.remove('active');
+      mobileMenuOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+    
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNavLinks.classList.remove('active');
+        mobileMenuOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    });
+    
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>
